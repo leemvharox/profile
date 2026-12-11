@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cris Lee Pascual | Computer Engineering Portfolio</title>
+<meta name="description" content="Cris Lee Pascual, Computer Engineering student at Southern Leyte State University seeking an internship / OJT in Cebu starting January 2027. Software, firmware, embedded systems, networking and CCTV deployment.">
+
+<!--
+  ==========================================================================
+  HOW TO EDIT THIS PORTFOLIO (search for "EDIT:" to find every spot)
+  --------------------------------------------------------------------------
+  PROJECTS: edit the PROJECTS list inside the <script> at the bottom of this
+  file. Each project is one block with a photo and a description. To add a
+  project, copy one block, paste it at the end of the list, and fill it in.
+  Put the photo in images/projects/ and point "image" to it.
+
+  OTHER FILES to put in the SAME folder as index.html before you upload:
+    images/cris.jpg                 -> your profile photo (left side of hero)
+    images/projects/<name>.jpg      -> project photos (16:10 works best)
+    certs/<name>.jpg                -> certificate images
+    certs/<name>.pdf                -> certificate files (linked from each card)
+    resume.pdf                      -> your resume (used by both resume buttons)
+
+  If a file is missing, the page still works: the photo falls back to your
+  initials, and a project or certificate shows a placeholder label instead.
+  ==========================================================================
+-->
+
+<style>
+  /* ---------- Theme tokens (EDIT: change colors here, light is default) ---------- */
+  :root {
+    --bg: #fcf9f0;
+    --shade: #f3ebd0;
+    --surface: #fffdf7;
+    --surface-2: #f5eedb;
+    --text: #1d2321;
+    --muted: #5b6460;
+    --border: #e6dcc2;
+    --accent: #0f6b5c;
+    --accent-ink: #ffffff;
+    --accent-soft: #dcefea;
+    --warn: #8a5a00;
+    --warn-soft: #fbf1dc;
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(0,0,0,.05), 0 4px 14px rgba(0,0,0,.04);
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #111513;
+    --shade: #26302b;
+    --surface: #181d1b;
+    --surface-2: #1f2623;
+    --text: #e6ebe8;
+    --muted: #9aa5a0;
+    --border: #2c3531;
+    --accent: #5fd0b8;
+    --accent-ink: #0b1210;
+    --accent-soft: #1d3530;
+    --warn: #f0c46b;
+    --warn-soft: #3a2f16;
+    --shadow: none;
+  }
+
+  /* ---------- Base ---------- */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  img { max-width: 100%; display: block; }
+
+  h1, h2, h3 { line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
+  p { margin: 0 0 1em; }
+  .container { width: min(1080px, 92%); margin: 0 auto; }
+  section { padding: 72px 0; border-top: 1px solid var(--border); }
+  .skip-link {
+    position: absolute; left: -9999px; top: 8px; background: var(--accent); color: var(--accent-ink);
+    padding: 8px 12px; border-radius: 6px; z-index: 100;
+  }
+  .skip-link:focus { left: 8px; }
+
+  /* ---------- Shared bits ---------- */
+  .eyebrow {
+    font-family: var(--mono); font-size: 12px; text-transform: uppercase;
+    letter-spacing: .08em; color: var(--accent); margin-bottom: 10px; display: block;
+  }
+  .section-title { font-size: clamp(26px, 3.4vw, 34px); margin-bottom: 10px; }
+  .section-lede { color: var(--muted); max-width: 62ch; margin-bottom: 36px; }
+  .mono { font-family: var(--mono); }
+  .tag {
+    display: inline-block; font-family: var(--mono); font-size: 12px;
+    padding: 3px 8px; border-radius: 6px; background: var(--surface-2);
+    border: 1px solid var(--border); color: var(--text); margin: 0 6px 6px 0;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; font: inherit; font-weight: 600;
+    font-size: 15px; padding: 11px 18px; border-radius: 8px; border: 1px solid var(--accent);
+    cursor: pointer; text-decoration: none; transition: background .15s, color .15s;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { text-decoration: none; filter: brightness(1.06); }
+  .btn-ghost { background: transparent; color: var(--accent); }
+  .btn-ghost:hover { background: var(--accent-soft); text-decoration: none; }
+  .btn-sm { font-size: 13px; padding: 6px 10px; }
+
+  /* ---------- Header ---------- */
+  header.site {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: saturate(1.2) blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  @media (min-width: 861px) { .nav-wrap { width: 100%; max-width: none; padding-left: 1.5in; padding-right: 1.5in; } }
+  .nav-wrap { display: flex; align-items: center; justify-content: flex-end; gap: 36px; height: 72px; position: relative; flex-wrap: wrap; }
+  .wordmark { display: flex; flex-direction: column; gap: 2px; margin-right: auto; color: var(--text); line-height: 1.1; }
+  .wordmark:hover { text-decoration: none; }
+  .wm-name { font-family: ui-serif, Georgia, "Times New Roman", serif; font-weight: 700; font-size: 22px; letter-spacing: -0.02em; color: var(--text); }
+  .wm-role { font-family: var(--sans); font-weight: 600; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .nav-links { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; align-items: center; }
+  .nav-links a { color: var(--text); font-family: var(--sans); font-weight: 600; font-size: 15px; letter-spacing: -0.005em; position: relative; padding: 4px 0; }
+  .nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .2s; }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-links a:hover { color: var(--accent); text-decoration: none; }
+  .nav-actions { display: flex; gap: 10px; align-items: center; }
+  .theme-toggle {
+    font-family: var(--sans); font-size: 13px; font-weight: 600; background: var(--text);
+    border: 1px solid var(--text); color: var(--bg); border-radius: 999px;
+    padding: 8px 16px; cursor: pointer; transition: transform .15s;
+  }
+  .theme-toggle:hover { transform: translateY(-1px); }
+  .menu-btn {
+    display: none; font-family: var(--mono); font-size: 12px; background: var(--surface);
+    border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 6px 10px; cursor: pointer;
+  }
+
+  /* ---------- Hero (photo on the left) ---------- */
+  .hero { padding: 72px 0 72px; border-top: none; position: relative; isolation: isolate; }
+  .hero::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 24%; z-index: -1; pointer-events: none;
+    background: var(--shade); clip-path: polygon(0 0, 100% 0, 30% 100%, 0 100%);
+  }
+  .hero-grid { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: center; }
+
+  .photo-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 14px;
+  }
+  .photo-frame {
+    position: relative; aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden;
+    background: var(--surface-2);
+  }
+  .photo-frame img { position: relative; width: 100%; height: 100%; object-fit: cover; }
+  .photo-fallback {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font-family: var(--mono); font-size: 48px; font-weight: 700; color: var(--accent);
+  }
+  .photo-card { position: relative; }
+  .photo-card::before {
+    content: ""; position: absolute; z-index: -1; top: -26px; bottom: 34px; left: -34px; right: -26px;
+    background: var(--accent); clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 86%);
+  }
+  .photo-card::after {
+    content: ""; position: absolute; z-index: -2; top: 44px; bottom: -30px; left: -58px; right: 40px;
+    background: var(--accent-soft); clip-path: polygon(0 0, 100% 10%, 100% 100%, 0 90%);
+  }
+  .photo-meta { list-style: none; margin: 10px 0 0; padding: 0; }
+  .photo-meta li {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    padding: 8px 4px; border-bottom: 1px dashed var(--border); font-size: 14px;
+  }
+  .photo-meta li:last-child { border-bottom: none; }
+  .photo-meta span:first-child {
+    font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+  }
+  .photo-meta span:last-child { text-align: right; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 13px;
+    background: var(--accent-soft); color: var(--accent); padding: 6px 12px; border-radius: 999px;
+    margin-bottom: 22px;
+  }
+  .badge::before {
+    content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+  .hero h1 { font-size: clamp(40px, 6vw, 60px); font-weight: 800; margin-bottom: 14px; }
+  .hero .focus { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); max-width: 46ch; margin-bottom: 14px; }
+  .hero .meta { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-bottom: 30px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* ---------- Projects (photo + description cards) ---------- */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .filter-btn {
+    font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 999px; cursor: pointer;
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  }
+  .filter-btn[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .filter-count { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 26px; }
+  .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column;
+  }
+  .card[hidden] { display: none; }
+  .card-media {
+    position: relative; aspect-ratio: 16 / 10; background: var(--surface-2);
+    border-bottom: 1px solid var(--border); display: grid; place-items: center;
+  }
+  .card-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .card-media img.slide { opacity: 0; transition: opacity .3s; }
+  .card-media img.slide.is-active { opacity: 1; }
+  .card-media video.slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s; background: #000; }
+  .card-media video.slide.is-active { opacity: 1; }
+  .card-media .slide:not(.is-active) { pointer-events: none; }
+  .card-media img.slide { cursor: zoom-in; }
+  .lightbox {
+    position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center;
+    padding: 24px; background: rgba(0,0,0,.88);
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img, .lightbox video { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
+  .lightbox video { background: #000; width: min(1000px, 100%); }
+  .lb-close {
+    position: absolute; top: 16px; right: 20px; width: 40px; height: 40px; border: 0; border-radius: 999px;
+    background: rgba(255,255,255,.15); color: #fff; font-size: 26px; line-height: 1; cursor: pointer;
+  }
+  .lb-close:hover { background: rgba(255,255,255,.3); }
+  .lb-btn {
+    position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border: 0; border-radius: 999px;
+    background: rgba(255,255,255,.15); color: #fff; font-size: 30px; line-height: 1; cursor: pointer;
+  }
+  .lb-btn:hover { background: rgba(255,255,255,.3); }
+  .lb-prev { left: 16px; }
+  .lb-next { right: 16px; }
+  .lb-count {
+    position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: 13px;
+    color: #fff; background: rgba(0,0,0,.5); padding: 4px 12px; border-radius: 999px;
+  }
+  .gal-btn {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 34px; height: 34px;
+    border: 0; border-radius: 999px; background: rgba(0,0,0,.5); color: #fff; font-size: 18px; line-height: 1; cursor: pointer;
+  }
+  .gal-btn:hover { background: rgba(0,0,0,.7); }
+  .gal-prev { left: 8px; }
+  .gal-next { right: 8px; }
+  .gal-count {
+    position: absolute; bottom: 8px; right: 10px; z-index: 2; font-family: var(--mono); font-size: 11px;
+    background: rgba(0,0,0,.5); color: #fff; padding: 2px 8px; border-radius: 999px;
+  }
+  .media-label {
+    font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em;
+  }
+  .card-body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .card h3 { font-size: 20px; }
+  .context {
+    font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 2px 6px; white-space: nowrap;
+  }
+  .card-desc { margin: 0; font-size: 15px; }
+  .note {
+    background: var(--warn-soft); border-radius: 8px; padding: 12px 14px;
+  }
+  .note .note-label {
+    display: block; font-family: var(--mono); font-size: 11px; text-transform: uppercase;
+    letter-spacing: .06em; color: var(--warn); margin-bottom: 4px;
+  }
+  .note p { margin: 0; font-size: 14.5px; }
+  .result { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; }
+  .result div { background: var(--surface-2); border-radius: 8px; padding: 10px; }
+  .result strong { display: block; font-family: var(--mono); font-size: 16px; color: var(--accent); }
+  .result span { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .card-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: auto; font-size: 14px; }
+
+  /* ---------- Skills ---------- */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .skill-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+  .skill-card h3 { font-size: 16px; margin-bottom: 12px; }
+  .skill-card ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0; }
+  .skill-card li { font-family: var(--mono); font-size: 13px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; margin: 0 6px 6px 0; }
+
+  /* ---------- Education ---------- */
+  .edu-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
+  .edu-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; }
+  .edu-card h3 { font-size: 20px; margin-bottom: 4px; }
+  .edu-card .school { color: var(--muted); margin-bottom: 14px; }
+  .edu-card .grad { font-family: var(--mono); font-size: 13px; color: var(--accent); margin-bottom: 0; }
+  .course-list { list-style: none; padding: 0; margin: 0; }
+  .course-list li {
+    display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px dashed var(--border);
+  }
+  .course-list li:last-child { border-bottom: none; }
+  .course-list span:first-child { font-weight: 600; }
+  .course-list span:last-child { font-family: var(--mono); font-size: 13px; color: var(--muted); text-align: right; }
+
+  /* ---------- Certifications ---------- */
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .cert-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column;
+  }
+  .cert-thumb {
+    position: relative; aspect-ratio: 16 / 10; background: var(--surface-2); border-bottom: 1px solid var(--border);
+    display: grid; place-items: center; font-family: var(--mono); font-size: 12px; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .08em;
+  }
+  .cert-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cert-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .cert-body h3 { font-size: 16px; }
+  .cert-issuer { color: var(--muted); font-size: 14px; margin: 0; }
+  .cert-meta { font-family: var(--mono); font-size: 12px; color: var(--muted); margin: 0; }
+  .cert-body .card-links { margin-top: auto; padding-top: 8px; }
+
+  /* ---------- Contact ---------- */
+  .contact-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; }
+  .email-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 22px; }
+  .email-row code {
+    font-family: var(--mono); font-size: 17px; background: var(--surface-2); border: 1px solid var(--border);
+    padding: 10px 14px; border-radius: 8px; word-break: break-all;
+  }
+  .social { display: flex; flex-wrap: wrap; gap: 18px; font-size: 15px; }
+  .social a { display: inline-flex; align-items: center; gap: 8px; }
+  .social svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+
+  footer { padding: 28px 0 40px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+  footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer { position: relative; isolation: isolate; overflow: hidden; }
+  footer::after {
+    content: ""; position: absolute; right: 0; bottom: 0; width: 120px; height: 46px; z-index: -1; pointer-events: none;
+    background: var(--shade); clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    .photo-card { max-width: 340px; }
+  }
+  @media (max-width: 820px) {
+    .menu-btn { display: inline-block; }
+    .nav-links {
+      position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; align-items: flex-start;
+      gap: 0; background: var(--bg); border-bottom: 1px solid var(--border); padding: 8px 4% 16px;
+      display: none;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li { width: 100%; }
+    .nav-links a { display: block; padding: 10px 0; font-size: 15px; }
+    .edu-grid { grid-template-columns: 1fr; }
+    section { padding: 56px 0; }
+  }
+  @media (max-width: 480px) {
+    .result { grid-template-columns: 1fr; }
+    .contact-box { padding: 22px; }
+    .card-body { padding: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ HEADER ============ -->
+<!-- EDIT: change the wordmark text or the nav links here. -->
+<header class="site">
+  <div class="container nav-wrap">
+    <a class="wordmark" href="#top"><span class="wm-name">Cris Lee Pascual</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">💡</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 1. HERO (photo on the left) ============ -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+
+    <!-- LEFT: photo section -->
+    <aside class="photo-card" aria-label="Profile">
+      <!-- EDIT: put your photo at images/cris.jpg (portrait, about 800 x 1000 px works well).
+           If the file is missing, your initials show instead. -->
+      <div class="photo-frame">
+        <div class="photo-fallback" aria-hidden="true">CP</div>
+        <img src="images/cris.jpg" alt="Portrait of Cris Lee Pascual" onerror="this.remove()">
+      </div>
+    </aside>
+
+    <!-- RIGHT: headline -->
+    <div>
+      <!-- EDIT: availability badge text -->
+      <span class="badge">Open for Internship</span>
+      <!-- EDIT: your name -->
+      <h1>Cris Lee Pascual</h1>
+      <!-- EDIT: your one-line focus -->
+      <p class="focus">Computer Engineering Student: Software, Firmware, Embedded Systems, Networking &amp; CCTV Deployment.</p>
+      <!-- EDIT: a short personal line -->
+      <p class="meta">I write the code, then I pull the cable, mount the camera, and set the VLAN.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">View Projects</a>
+        <!-- EDIT: upload your resume as resume.pdf next to index.html -->
+        <a class="btn btn-ghost" href="resume.pdf" download>Download Resume (PDF)</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 2. PROJECTS & FIELD WORK ============ -->
+<!-- Cards are built from the PROJECTS list in the script at the bottom of this file.
+     To add or change a project, edit that list (no HTML needed here). -->
+<section id="projects">
+  <div class="container">
+    <span class="eyebrow">01 / Projects &amp; Field Work</span>
+    <h2 class="section-title">Builds, labs, and installs</h2>
+    <p class="section-lede">Selected class, personal, and field work. Each one has a photo, a short description of my part, and the results.</p>
+
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-btn" data-filter="hardware" aria-pressed="false">Hardware/Embedded</button>
+      <button class="filter-btn" data-filter="software" aria-pressed="false">Software</button>
+      <button class="filter-btn" data-filter="networking" aria-pressed="false">Networking &amp; CCTV</button>
+    </div>
+    <p class="filter-count" id="filterCount" aria-live="polite"></p>
+
+    <!-- EDIT: nothing to change here. Projects are rendered from the PROJECTS list below. -->
+    <div class="project-grid" id="projectGrid">
+      <noscript><p>Enable JavaScript to view the projects.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. SKILLS BY LAYER ============ -->
+<section id="skills">
+  <div class="container">
+    <span class="eyebrow">02 / Skills by Layer</span>
+    <h2 class="section-title">Where I work across the stack</h2>
+    <p class="section-lede">Grouped by layer, so you can see at a glance where I can take a task end to end.</p>
+
+    <!-- EDIT: add or remove <li> items in each group -->
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Languages</h3>
+        <ul>
+          <li>C</li><li>C++</li><li>C#</li><li>Java</li><li>Python</li><li>JavaScript</li><li>SQL</li><li>Bash</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>Embedded &amp; Hardware</h3>
+        <ul>
+          <li>ESP32</li><li>Arduino</li><li>Raspberry Pi</li><li>I²C</li><li>UART</li><li>GPIO</li><li>IR sensors</li><li>Ultrasonic sensors</li><li>Servo control</li><li>Power budgeting</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>Networking &amp; CCTV</h3>
+        <ul>
+          <li>IP cameras</li><li>Analog cameras</li><li>NVR / DVR</li><li>PoE switches</li><li>Cat5e / Cat6 termination</li><li>Static IPs</li><li>VLANs</li><li>RTSP streams</li><li>Motion zones</li><li>Mobile viewing</li><li>Smart CCTV</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>Tools &amp; Test</h3>
+        <ul>
+          <li>Git</li><li>Linux</li><li>Multimeter</li><li>Cable tester</li><li>Crimper</li><li>ping / traceroute</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. EDUCATION & COURSEWORK ============ -->
+<section id="education">
+  <div class="container edu-grid">
+    <div>
+      <span class="eyebrow">03 / Education</span>
+      <h2 class="section-title">Education &amp; coursework</h2>
+      <div class="edu-card">
+        <!-- EDIT: degree name, school, and expected graduation -->
+        <h3>Bachelor of Science in Computer Engineering</h3>
+        <p class="school">Southern Leyte State University, Main Campus, Philippines</p>
+        <p class="grad">Expected graduation: 2027</p>
+      </div>
+    </div>
+    <div class="edu-card">
+      <span class="eyebrow">Relevant coursework</span>
+      <!-- EDIT: 4 to 5 relevant subjects -->
+      <ul class="course-list">
+        <li><span>Computer Networks</span><span>Subnetting, VLANs, switching</span></li>
+        <li><span>Microprocessors</span><span>Assembly, GPIO, timers</span></li>
+        <li><span>Digital Logic Design</span><span>Combinational &amp; sequential logic</span></li>
+        <li><span>Data Structures &amp; Algorithms</span><span>Trees, graphs, hashing</span></li>
+        <li><span>Embedded Systems</span><span>RTOS basics, sensor interfacing</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. CERTIFICATIONS ============ -->
+<section id="certifications">
+  <div class="container">
+    <span class="eyebrow">04 / Certifications</span>
+    <h2 class="section-title">Certificates &amp; training</h2>
+    <p class="section-lede">Courses, certifications, and training I've completed. Each card links to the certificate file.</p>
+
+    <div class="cert-grid">
+
+      <article class="cert-card">
+        <div class="cert-thumb">
+          <span>Certificate</span>
+          <img src="certs/cert-cysa.jpg" alt="Certificate: CompTIA CySA+ Specialization (CS0-003)" onerror="this.remove()">
+        </div>
+        <div class="cert-body">
+          <h3>CompTIA CySA+ Specialization (CS0-003)</h3>
+          <p class="cert-issuer">Coursera</p>
+          <p class="cert-meta">Completed: Nov 7, 2026</p>
+          <div class="card-links">
+            <a href="certs/cert-cysa.pdf" target="_blank" rel="noopener">View certificate ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="cert-card">
+        <div class="cert-thumb">
+          <span>Certificate</span>
+          <img src="certs/cert-iot.jpg" alt="Certificate: Introduction to IoT and Digital Transformation" onerror="this.remove()">
+        </div>
+        <div class="cert-body">
+          <h3>Introduction to IoT and Digital Transformation</h3>
+          <p class="cert-issuer">Cisco Networking Academy</p>
+          <p class="cert-meta">Completed: Oct 14, 2026</p>
+          <div class="card-links">
+            <a href="certs/cert-iot.pdf" target="_blank" rel="noopener">View certificate ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="cert-card">
+        <div class="cert-thumb">
+          <span>Certificate</span>
+          <img src="certs/cert-ai.jpg" alt="Certificate: Introduction to Modern AI" onerror="this.remove()">
+        </div>
+        <div class="cert-body">
+          <h3>Introduction to Modern AI</h3>
+          <p class="cert-issuer">Cisco Networking Academy</p>
+          <p class="cert-meta">Completed: Oct 16, 2026</p>
+          <div class="card-links">
+            <a href="certs/cert-ai.pdf" target="_blank" rel="noopener">View certificate ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="cert-card">
+        <div class="cert-thumb">
+          <span>Certificate</span>
+          <img src="certs/cert-itsupport.jpg" alt="Certificate: IT Customer Support Basics" onerror="this.remove()">
+        </div>
+        <div class="cert-body">
+          <h3>IT Customer Support Basics</h3>
+          <p class="cert-issuer">Cisco Networking Academy</p>
+          <p class="cert-meta">Completed: Oct 18, 2026</p>
+          <div class="card-links">
+            <a href="certs/cert-itsupport.pdf" target="_blank" rel="noopener">View certificate ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="cert-card">
+        <div class="cert-thumb">
+          <span>Certificate</span>
+          <img src="certs/cert-cybersecurity.jpg" alt="Certificate: Introduction to Cybersecurity" onerror="this.remove()">
+        </div>
+        <div class="cert-body">
+          <h3>Introduction to Cybersecurity</h3>
+          <p class="cert-issuer">Cisco Networking Academy</p>
+          <p class="cert-meta">Completed: May 23, 2026</p>
+          <div class="card-links">
+            <a href="certs/cert-cybersecurity.pdf" target="_blank" rel="noopener">View certificate ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="cert-card">
+        <div class="cert-thumb">
+          <span>Certificate</span>
+          <img src="certs/cert-stakeholders.jpg" alt="Certificate: Engaging Stakeholders for Success" onerror="this.remove()">
+        </div>
+        <div class="cert-body">
+          <h3>Engaging Stakeholders for Success</h3>
+          <p class="cert-issuer">Cisco Networking Academy</p>
+          <p class="cert-meta">Completed: Oct 14, 2026</p>
+          <div class="card-links">
+            <a href="certs/cert-stakeholders.pdf" target="_blank" rel="noopener">View certificate ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. CONTACT ============ -->
+<section id="contact">
+  <div class="container">
+    <span class="eyebrow">05 / Contact</span>
+    <h2 class="section-title">Let's work together</h2>
+    <p class="section-lede">Feel free to reach out for inquiries about internship opportunities, CCTV installation and setup, computer hardware assembly and troubleshooting, or collaborative school and engineering projects. I'm always open to learning, sharing technical knowledge, and working on projects involving computer systems, networking, and technology solutions.</p>
+
+    <div class="contact-box">
+      <!-- EDIT: your email. The copy button reads this text. -->
+      <div class="email-row">
+        <code id="emailText">crisleexd23@gmail.com</code>
+        <button class="btn btn-primary btn-sm" id="copyBtn" type="button">Copy email</button>
+      </div>
+      <!-- EDIT: your GitHub, LinkedIn, and resume links -->
+      <div class="social">
+        <a href="https://github.com/leemvharox" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+        <a href="https://www.facebook.com/cris.lee.pascual.2025" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07z"/></svg><span>Facebook</span></a>
+        <a href="https://www.linkedin.com/in/cris-lee-pascual-56bb08443/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a>
+        <a href="mailto:crisleexd23@gmail.com" aria-label="Gmail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span>Gmail</span></a>
+        <a href="resume.pdf" download>Resume (PDF)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <!-- EDIT: copyright line -->
+    <span>© 2026 Cris Lee Pascual</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+
+  /* =========================================================================
+     PROJECTS: EDIT THIS LIST. One block = one project card with a photo.
+     - image:       path to the photo, e.g. "images/projects/conveyor.jpg"
+                    (leave "" to show the placeholder label instead)
+     - imageAlt:    short description of the photo for screen readers
+     - title:       project name
+     - context:     "Course Lab", "Capstone", "Personal", or "Field Install"
+     - category:    "hardware", "software", or "networking" (used by the filter)
+     - tags:        stack tags, e.g. ["C++", "ESP32", "PoE"]
+     - description: what it is and YOUR part in it (shown under the photo)
+     - note:        optional. One constraint or fault, and how you fixed it.
+                    Delete the line or leave "" to hide it.
+     - results:     up to 3 pairs of [number or value, label]
+     - links:       pairs of [label, URL]. Use "#" if you have no link yet.
+
+     To ADD a project: copy one block (from "{" to "}," ), paste it at the end
+     of the list, and fill it in. Put the photo in images/projects/.
+     ========================================================================= */
+  var PROJECTS = [
+    {
+      image: "images/projects/hometown.png",
+      imageAlt: "Hometown site header with the municipal seal and an aerial photo of San Juan",
+      title: "Hometown: San Juan (Cabalian)",
+      context: "Personal",
+      category: "software",
+      tags: ["HTML", "CSS"],
+      description: "A single-page profile of my hometown, San Juan (Cabalian), Southern Leyte. It covers the town's history, barangay and tourist maps, places to visit, the festival, and the town hymn. This was my first HTML project, hand-coded in HTML and CSS.",
+      note: "",
+      results: [],
+      links: [["Live site", "https://leemvharox.github.io/Hometown/"]]
+    },
+    {
+      image: "images/projects/sumobot.jpg",
+      imageAlt: "Roboi-Tech sumo robot, front view",
+      gallery: [
+        { src: "images/projects/sumobot.jpg", alt: "Roboi-Tech front view with four ultrasonic sensors" },
+        { src: "images/projects/roboi-tech-2.jpg", alt: "Roboi-Tech side view with a yellow wheel" },
+        { src: "images/projects/roboi-tech-3.jpg", alt: "Roboi-Tech side view with sensors and wiring" },
+        { video: "images/projects/roboi-tech-video.mp4", alt: "Roboi-Tech sumobot test video" },
+        { video: "images/projects/roboi-tech-match.mp4", alt: "Roboi-Tech sumobot match in the ring" }
+      ],
+      title: "Roboi-Tech",
+      context: "Course Lab",
+      category: "hardware",
+      tags: ["Arduino", "BTS7960", "TCRT5000", "IR sensor", "18650"],
+      description: "Final project for Microprocessors. I designed and built the chassis and the whole body of the robot, which placed 2nd overall. It runs two DC motors through BTS7960 drivers, uses TCRT5000 and IR sensors to read the ring and opponent, and is powered by three 18650 cells through a 5V buck converter.",
+      note: "",
+      results: [["2nd", "overall"]],
+      links: [["Design (Tinkercad)", "https://www.tinkercad.com/things/ggFPsJeSYPs-roboitech?sharecode=I4Vl09DPo5JARAzrNbm4lLC6_iXdWSW8qzmtt2Vcr1k"], ]
+    },
+    {
+      image: "images/projects/teacher-monitoring.jpg",
+      imageAlt: "Teacher Monitoring System device mounted on a classroom wall",
+      gallery: [
+        { src: "images/projects/teacher-monitoring.jpg", alt: "Teacher Monitoring System device mounted on a classroom wall" },
+        { src: "images/projects/teacher-install.jpg", alt: "Installing the Teacher Monitoring System device on a classroom wall" },
+        { src: "images/projects/teacher-device-close.jpg", alt: "Teacher Monitoring System device close-up with the face camera and RFID reader" },
+        { src: "images/projects/teacher-dashboard.png", alt: "Teacher monitoring dashboard showing classroom utilisation" },
+        { src: "images/projects/teacher-team-1.jpg", alt: "Thesis defense group photo in front of the presentation screen" },
+        { src: "images/projects/teacher-team-3.jpg", alt: "Thesis team with the Teacher Monitoring System device" }
+      ],
+      title: "Teacher Monitoring System",
+      context: "Thesis",
+      category: "hardware",
+      tags: ["ESP32", "RC522 RFID", "Face verification", "ESP32-CAM", "Supabase", "Cloudflare Pages"],
+      description: "Thesis project with three teammates: a classroom device that checks a teacher's RFID card, face, and liveness before accepting a time-in, then captures a classroom image every ten minutes, with records sent to a web dashboard. Deployed in one Grade 10 classroom at Sogod National High School for one week (November 26 to December 2, 2026).",
+      note: "",
+      results: [["100%", "accuracy in testing and live use"], ["2.63 s", "average time-in"], ["4.42", "acceptability rating"]],
+      links: [["System website", "https://tis-sogodnhs-2026.pages.dev/"]]
+    },
+    {
+      image: "images/projects/cctv-1.jpg",
+      imageAlt: "Monitor showing six CCTV camera feeds beside a Tiandy NVR on the wall",
+      gallery: [
+        { src: "images/projects/cctv-1.jpg", alt: "Monitor showing six CCTV camera feeds beside a Tiandy NVR on the wall" },
+        { src: "images/projects/cctv-2.jpg", alt: "Monitor showing four CCTV camera feeds of a school yard and building" },
+        { src: "images/projects/cctv-3.jpg", alt: "Staff member checking the CCTV monitor and camera feeds" },
+        { src: "images/projects/cctv-4.jpg", alt: "Tiandy NVR mounted on a wall above a monitor" },
+        { src: "images/projects/cctv-6.jpg", alt: "Monitor showing four camera feeds of school buildings and grounds" },
+        { src: "images/projects/cctv-7.jpg", alt: "Eight-channel monitor showing classroom and grounds camera feeds" }
+      ],
+      title: "CCTV Installation",
+      context: "Field Install",
+      category: "networking",
+      tags: ["Tiandy", "IP camera", "NVR", "PoE", "Remote viewing"],
+      description: "Packaged CCTV installation for schools and businesses in 4, 8, and 16 channels. Each package uses Tiandy 2MP IP cameras with night vision up to 30 m and IP67 housings, a Tiandy NVR with a surveillance hard drive, and a monitor. Cabling, configuration, phone app setup, and system testing are included, with a 6-month equipment warranty.",
+      note: "",
+      results: [["4 / 8 / 16", "channel packages"], ["2MP", "Full HD cameras"], ["6 months", "equipment warranty"]],
+      links: [["Business page", "https://www.facebook.com/profile.php?id=61593101371003&sk=about"]]
+    },
+    // EDIT: add more projects here, copying one block above
+  ];
+
+  /* ---------- Build project cards from the list ---------- */
+  // Small helper: creates an element and sets text safely (no raw HTML from the list).
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        if (k === 'text') node.textContent = attrs[k];
+        else node.setAttribute(k, attrs[k]);
+      });
+    }
+    (children || []).forEach(function (c) { if (c) node.appendChild(c); });
+    return node;
+  }
+
+  // Full-size viewer: opens a photo over the page with prev/next arrows (also arrow keys).
+  var lb = null, lbItems = [], lbIndex = 0;
+  function closeLightbox() { if (lb) lb.classList.remove('open'); }
+  function showLightbox(n) {
+    if (!lb || !lbItems.length) return;
+    lbIndex = (n + lbItems.length) % lbItems.length;
+    var item = lbItems[lbIndex];
+    var big = lb.querySelector('img');
+    var vid = lb.querySelector('video');
+    vid.pause();
+    if (item.video) {
+      big.style.display = 'none';
+      vid.style.display = '';
+      vid.src = item.video;
+    } else {
+      vid.style.display = 'none';
+      big.style.display = '';
+      big.src = item.src;
+      big.alt = item.alt || '';
+    }
+    var multi = lbItems.length > 1;
+    var count = lb.querySelector('.lb-count');
+    count.textContent = (lbIndex + 1) + ' / ' + lbItems.length;
+    count.style.display = multi ? '' : 'none';
+    lb.querySelector('.lb-prev').style.display = multi ? '' : 'none';
+    lb.querySelector('.lb-next').style.display = multi ? '' : 'none';
+  }
+  function openLightbox(items, index) {
+    lbItems = items;
+    if (!lb) {
+      lb = el('div', { class: 'lightbox', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Photo viewer' });
+      var big = el('img', { alt: '' });
+      var vid = el('video', { controls: '', playsinline: '', preload: 'metadata', class: 'lb-video' });
+      vid.style.display = 'none';
+      var prev = el('button', { class: 'lb-btn lb-prev', type: 'button', 'aria-label': 'Previous photo', text: '\u2039' });
+      var next = el('button', { class: 'lb-btn lb-next', type: 'button', 'aria-label': 'Next photo', text: '\u203A' });
+      var counter = el('span', { class: 'lb-count' });
+      var close = el('button', { class: 'lb-close', type: 'button', 'aria-label': 'Close photo', text: '\u00D7' });
+      lb.appendChild(big);
+      lb.appendChild(vid);
+      lb.appendChild(prev);
+      lb.appendChild(next);
+      lb.appendChild(counter);
+      lb.appendChild(close);
+      lb.addEventListener('click', function (e) { if (e.target === lb) closeLightbox(); });
+      close.addEventListener('click', closeLightbox);
+      prev.addEventListener('click', function (e) { e.stopPropagation(); showLightbox(lbIndex - 1); });
+      next.addEventListener('click', function (e) { e.stopPropagation(); showLightbox(lbIndex + 1); });
+      document.body.appendChild(lb);
+      document.addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showLightbox(lbIndex - 1);
+        if (e.key === 'ArrowRight') showLightbox(lbIndex + 1);
+      });
+    }
+    showLightbox(index);
+    lb.classList.add('open');
+  }
+
+  // Builds the photo area. A project with a "gallery" array gets prev/next arrows and a counter.
+  function buildGallery(p, media) {
+    var items = (p.gallery && p.gallery.length) ? p.gallery
+      : (p.image ? [{ src: p.image, alt: p.imageAlt || p.title }] : []);
+    if (!items.length) return;
+    var slides = items.map(function (it, i) {
+      var cls = 'slide' + (i === 0 ? ' is-active' : '');
+      if (it.video) {
+        var vid = el('video', { class: cls, controls: '', muted: '', playsinline: '', preload: 'metadata', 'aria-label': it.alt || p.title });
+        vid.src = it.video;
+        vid.addEventListener('error', function () { this.remove(); });
+        media.appendChild(vid);
+        return vid;
+      }
+      var img = el('img', { src: it.src, alt: it.alt || p.title, loading: 'lazy', class: cls });
+      img.addEventListener('error', function () { this.remove(); });
+      img.addEventListener('click', function () { openLightbox(items, items.indexOf(it)); });
+      media.appendChild(img);
+      return img;
+    });
+    if (slides.length < 2) return;
+    var current = 0;
+    var count = el('span', { class: 'gal-count', text: '1 / ' + slides.length });
+    function show(n) {
+      slides[current].classList.remove('is-active');
+      current = (n + slides.length) % slides.length;
+      slides[current].classList.add('is-active');
+      count.textContent = (current + 1) + ' / ' + slides.length;
+    }
+    var prev = el('button', { class: 'gal-btn gal-prev', type: 'button', 'aria-label': 'Previous photo', text: '‹' });
+    var next = el('button', { class: 'gal-btn gal-next', type: 'button', 'aria-label': 'Next photo', text: '›' });
+    prev.addEventListener('click', function () { show(current - 1); });
+    next.addEventListener('click', function () { show(current + 1); });
+    media.appendChild(prev);
+    media.appendChild(next);
+    media.appendChild(count);
+  }
+
+  function buildCard(p) {
+    var media = el('div', { class: 'card-media' }, [
+      el('span', { class: 'media-label', text: p.context })
+    ]);
+    buildGallery(p, media);
+
+    var body = el('div', { class: 'card-body' }, [
+      el('div', { class: 'card-head' }, [
+        el('h3', { text: p.title }),
+        el('span', { class: 'context', text: p.context })
+      ]),
+      el('div', null, (p.tags || []).map(function (t) {
+        return el('span', { class: 'tag', text: t });
+      })),
+      el('p', { class: 'card-desc', text: p.description })
+    ]);
+
+    if (p.note) {
+      body.appendChild(el('div', { class: 'note' }, [
+        el('span', { class: 'note-label', text: 'Build note' }),
+        el('p', { text: p.note })
+      ]));
+    }
+
+    if (p.results && p.results.length) {
+      body.appendChild(el('div', { class: 'result' }, p.results.map(function (r) {
+        return el('div', null, [
+          el('strong', { text: r[0] }),
+          el('span', { text: r[1] })
+        ]);
+      })));
+    }
+
+    if (p.links && p.links.length) {
+      body.appendChild(el('div', { class: 'card-links' }, p.links.map(function (l) {
+        return el('a', { href: l[1], target: '_blank', rel: 'noopener', text: l[0] + ' ↗' });
+      })));
+    }
+
+    return el('article', { class: 'card', 'data-category': p.category }, [media, body]);
+  }
+
+  var grid = document.getElementById('projectGrid');
+  grid.textContent = '';
+  PROJECTS.forEach(function (p) { grid.appendChild(buildCard(p)); });
+
+  /* ---------- Theme toggle (light default, optional dark) ---------- */
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeToggle');
+  function applyTheme(mode) {
+    root.setAttribute('data-theme', mode);
+    themeBtn.textContent = '💡';
+    themeBtn.setAttribute('aria-pressed', mode === 'dark' ? 'true' : 'false');
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('portfolio-theme'); } catch (e) {}
+  applyTheme(saved === 'dark' ? 'dark' : 'light');
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem('portfolio-theme', next); } catch (e) {}
+  });
+
+  /* ---------- Mobile menu ---------- */
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', function () {
+    var open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  /* ---------- Project filter ---------- */
+  var buttons = document.querySelectorAll('.filter-btn');
+  var cards = document.querySelectorAll('#projectGrid .card');
+  var countEl = document.getElementById('filterCount');
+  function updateCount(shown) {
+    countEl.textContent = 'Showing ' + shown + ' of ' + cards.length;
+  }
+  updateCount(cards.length);
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var f = btn.getAttribute('data-filter');
+      var shown = 0;
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      cards.forEach(function (card) {
+        var match = f === 'all' || card.getAttribute('data-category') === f;
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      updateCount(shown);
+    });
+  });
+
+  /* ---------- Copy email ---------- */
+  var copyBtn = document.getElementById('copyBtn');
+  var emailText = document.getElementById('emailText').textContent.trim();
+  function flash(label) {
+    copyBtn.textContent = label;
+    setTimeout(function () { copyBtn.textContent = 'Copy email'; }, 1800);
+  }
+  function fallbackCopy() {
+    var ta = document.createElement('textarea');
+    ta.value = emailText;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'absolute';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    flash(ok ? 'Copied' : 'Copy failed');
+  }
+  copyBtn.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(emailText)
+        .then(function () { flash('Copied'); })
+        .catch(fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  });
+})();
+</script>
+</body>
+</html>
