@@ -348,6 +348,12 @@
     html { scroll-behavior: auto; }
     * { transition: none !important; }
   }
+
+  .about-text { max-width: 760px; }
+  .about-text p { font-size: 17px; line-height: 1.75; }
+  .mark { font-family: "Arial Black", "Helvetica Neue", Impact, sans-serif; font-weight: 900; font-size: 30px; letter-spacing: -0.04em; color: var(--text); line-height: 1; }
+  .mark-dot { color: var(--accent); }
+  .logo-mark { width: 52px; height: 52px; display: block; }
 </style>
 </head>
 <body>
@@ -358,11 +364,11 @@
 <!-- EDIT: change the wordmark text or the nav links here. -->
 <header class="site">
   <div class="container nav-wrap">
-    <a class="wordmark" href="#top"><span class="wm-name">Cris Lee Pascual</span></a>
+    <a class="wordmark" href="#top" aria-label="CL home"><span class="wm-name mark">CL<span class="mark-dot">.</span></span></a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#certifications">Certifications</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -409,12 +415,27 @@
   </div>
 </section>
 
+<!-- ============ 3. ABOUT ============ -->
+<section id="about">
+  <div class="container">
+    <span class="eyebrow">01 / About</span>
+    <h2 class="section-title">Background and experience</h2>
+    <div class="about-text">
+      <p>I am a fourth-year Bachelor of Science in Computer Engineering student at Southern Leyte State University, Main Campus. I build embedded systems and IoT devices, then connect them to cloud databases, web dashboards, and networks that are secured and easy to maintain.</p>
+      <p>My embedded work started with ESP32 and Arduino boards, programmed in C, C++, and Python. For my thesis, a web-based teacher scheduling and monitoring system, I combined RFID and face verification with a cloud database and a web dashboard. It reached 100% verification accuracy with an average response time of 2.63 seconds, and it is deployed at Sogod National High School.</p>
+      <p>Outside the classroom, I have installed CCTV systems at elementary schools and barangay facilities. The work covered cameras, network connections, RTSP streams, motion zones, and mobile viewing, so staff can check their premises from a phone.</p>
+      <p>I also practice networking in Cisco Packet Tracer, where I configure routers, switches, DHCP, DNS, and web servers. My certifications include IoT and cybersecurity courses from Cisco Networking Academy and Coursera, including CompTIA CySA+.</p>
+      <p>I am looking for an On-the-Job Training placement from January to May 2027, and I hope to grow into an Embedded Systems Engineer or IoT Solutions Developer.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ============ 2. PROJECTS & FIELD WORK ============ -->
 <!-- Cards are built from the PROJECTS list in the script at the bottom of this file.
      To add or change a project, edit that list (no HTML needed here). -->
 <section id="projects">
   <div class="container">
-    <span class="eyebrow">01 / Projects &amp; Field Work</span>
+    <span class="eyebrow">02 / Projects &amp; Field Work</span>
     <h2 class="section-title">Builds, labs, and installs</h2>
     <p class="section-lede">Selected class, personal, and field work. Each one has a photo, a short description of my part, and the results.</p>
 
@@ -429,43 +450,6 @@
     <!-- EDIT: nothing to change here. Projects are rendered from the PROJECTS list below. -->
     <div class="project-grid" id="projectGrid">
       <noscript><p>Enable JavaScript to view the projects.</p></noscript>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 3. SKILLS BY LAYER ============ -->
-<section id="skills">
-  <div class="container">
-    <span class="eyebrow">02 / Skills by Layer</span>
-    <h2 class="section-title">Where I work across the stack</h2>
-    <p class="section-lede">Grouped by layer, so you can see at a glance where I can take a task end to end.</p>
-
-    <!-- EDIT: add or remove <li> items in each group -->
-    <div class="skills-grid">
-      <div class="skill-card">
-        <h3>Languages</h3>
-        <ul>
-          <li>C</li><li>C++</li><li>C#</li><li>Java</li><li>Python</li><li>JavaScript</li><li>SQL</li><li>Bash</li>
-        </ul>
-      </div>
-      <div class="skill-card">
-        <h3>Embedded &amp; Hardware</h3>
-        <ul>
-          <li>ESP32</li><li>Arduino</li><li>Raspberry Pi</li><li>I²C</li><li>UART</li><li>GPIO</li><li>IR sensors</li><li>Ultrasonic sensors</li><li>Servo control</li><li>Power budgeting</li>
-        </ul>
-      </div>
-      <div class="skill-card">
-        <h3>Networking &amp; CCTV</h3>
-        <ul>
-          <li>IP cameras</li><li>Analog cameras</li><li>NVR / DVR</li><li>PoE switches</li><li>Cat5e / Cat6 termination</li><li>Static IPs</li><li>VLANs</li><li>RTSP streams</li><li>Motion zones</li><li>Mobile viewing</li><li>Smart CCTV</li>
-        </ul>
-      </div>
-      <div class="skill-card">
-        <h3>Tools &amp; Test</h3>
-        <ul>
-          <li>Git</li><li>Linux</li><li>Multimeter</li><li>Cable tester</li><li>Crimper</li><li>ping / traceroute</li>
-        </ul>
-      </div>
     </div>
   </div>
 </section>
@@ -609,7 +593,7 @@
     <div class="contact-box">
       <!-- EDIT: your email. The copy button reads this text. -->
       <div class="email-row">
-        <code id="emailText">crisleepascual38@gmail.com</code>
+        <code id="emailText">crisleexd23@gmail.com</code>
         <button class="btn btn-primary btn-sm" id="copyBtn" type="button">Copy email</button>
       </div>
       <!-- EDIT: your GitHub, LinkedIn, and resume links -->
@@ -617,7 +601,7 @@
         <a href="https://github.com/leemvharox" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
         <a href="https://www.facebook.com/cris.lee.pascual.2025" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07z"/></svg><span>Facebook</span></a>
         <a href="https://www.linkedin.com/in/cris-lee-pascual-56bb08443/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a>
-        <a href="mailto:crisleepascual38@gmail.com" aria-label="Gmail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span>Gmail</span></a>
+        <a href="mailto:crisleexd23@gmail.com" aria-label="Gmail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span>Gmail</span></a>
         <a href="resume.pdf" download>Resume (PDF)</a>
       </div>
     </div>
